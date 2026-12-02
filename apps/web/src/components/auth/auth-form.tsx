@@ -10,7 +10,7 @@ import { signIn, signUp } from "@/lib/api";
 import { githubNotice, githubSignInHref } from "@/lib/github";
 
 const field =
-  "h-9 w-full rounded-md border border-line-strong bg-elevated px-3 text-[13px] text-ink placeholder:text-faint";
+  "auth-field h-11 w-full rounded-lg border border-line-strong bg-canvas/70 px-3.5 text-[14px] text-ink transition-colors placeholder:text-faint focus:border-forge-line focus:ring-4 focus:ring-forge-soft";
 
 interface AuthFormProps {
   mode: "signin" | "signup";
@@ -60,8 +60,8 @@ export function AuthForm({
   }
 
   return (
-    <div className="w-full max-w-[380px]">
-      <h1 className="text-[22px] font-semibold tracking-[-0.02em] text-ink">
+    <div className="w-full max-w-[420px] rounded-2xl border border-line-strong bg-panel/80 p-6 shadow-panel backdrop-blur-xl sm:p-8">
+      <h1 className="font-heading text-[26px] font-semibold tracking-[-0.02em] text-ink">
         {isSignup ? "Create your account" : "Welcome back"}
       </h1>
       <p className="mt-2 text-[13px] leading-relaxed text-muted">
@@ -73,7 +73,7 @@ export function AuthForm({
       <div className="mt-7 flex flex-col gap-3">
         <a
           href={githubSignInHref(next)}
-          className={buttonClass("secondary", "md", "h-9 w-full")}
+          className={buttonClass("secondary", "lg", "w-full")}
         >
           <GithubMark />
           Continue with GitHub
@@ -86,7 +86,7 @@ export function AuthForm({
         </div>
       </div>
 
-      <form onSubmit={onSubmit} className="mt-3 flex flex-col gap-3">
+      <form onSubmit={onSubmit} className="mt-4 flex flex-col gap-3.5">
         {isSignup && (
           <label className="flex flex-col gap-1.5">
             <span className="text-[12px] text-muted">Name</span>
@@ -142,6 +142,7 @@ export function AuthForm({
         <Button
           type="submit"
           variant="primary"
+          size="lg"
           disabled={pending}
           className="mt-1 w-full"
         >
