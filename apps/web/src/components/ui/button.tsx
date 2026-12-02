@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
 type Variant = "primary" | "secondary" | "ghost" | "outline";
-type Size = "sm" | "md" | "icon" | "icon-sm";
+type Size = "sm" | "md" | "lg" | "xl" | "icon" | "icon-sm";
 
 const variants: Record<Variant, string> = {
   primary:
@@ -17,6 +17,8 @@ const variants: Record<Variant, string> = {
 const sizes: Record<Size, string> = {
   sm: "h-7 px-2.5 text-[13px] gap-1.5 rounded-sm",
   md: "h-9 px-3.5 text-sm gap-2 rounded-md",
+  lg: "h-11 px-4 text-[14px] gap-2 rounded-lg",
+  xl: "h-12 px-5 text-[14px] gap-2 rounded-xl",
   icon: "size-9 rounded-md",
   "icon-sm": "size-7 rounded-sm",
 };
