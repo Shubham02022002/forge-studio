@@ -24,6 +24,7 @@ export function Workspace() {
   const [selectedPath, setSelectedPath] = useState<string | null>(null);
   const searchParams = useSearchParams();
   const projectId = searchParams.get("project");
+  const draft = searchParams.get("draft") ?? "";
 
   const {
     reset: resetGeneration,
@@ -141,6 +142,7 @@ export function Workspace() {
         session={{ ...session, send }}
         generating={generating}
         generated={generation.phase === "done"}
+        initialDraft={draft}
         onGenerate={generate}
         onBrowseCode={() => setTab("code")}
       />

@@ -42,16 +42,18 @@ export function ChatPane({
   session,
   generating,
   generated,
+  initialDraft,
   onGenerate,
   onBrowseCode,
 }: {
   session: ReturnType<typeof useBuildSession>;
   generating: boolean;
   generated: boolean;
+  initialDraft?: string;
   onGenerate: (blueprint: ProductBlueprint) => void;
   onBrowseCode: () => void;
 }) {
-  const [value, setValue] = useState("");
+  const [value, setValue] = useState(initialDraft ?? "");
   const [heard, setHeard] = useState<string | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const { messages, active, busy, error, send, answer } = session;
