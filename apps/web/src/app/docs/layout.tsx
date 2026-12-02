@@ -1,4 +1,5 @@
 import { AuthProvider } from "@/components/auth/auth-provider";
+import { PrismBackground } from "@/components/ui/prism-background";
 import { getSessionUser } from "@/lib/session";
 
 export default async function DocsLayout({
@@ -8,5 +9,12 @@ export default async function DocsLayout({
 }) {
   const user = await getSessionUser();
 
-  return <AuthProvider user={user}>{children}</AuthProvider>;
+  return (
+    <AuthProvider user={user}>
+      <div className="relative h-dvh w-full overflow-hidden">
+        <PrismBackground />
+        <div className="relative z-10 h-full">{children}</div>
+      </div>
+    </AuthProvider>
+  );
 }

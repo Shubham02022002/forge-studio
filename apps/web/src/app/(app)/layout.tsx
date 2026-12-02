@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { AuthProvider } from "@/components/auth/auth-provider";
+import { PrismBackground } from "@/components/ui/prism-background";
 import { getSessionUser } from "@/lib/session";
 
 export default async function AppLayout({
@@ -11,5 +12,12 @@ export default async function AppLayout({
 
   if (!user) redirect("/signin");
 
-  return <AuthProvider user={user}>{children}</AuthProvider>;
+  return (
+    <AuthProvider user={user}>
+      <div className="relative h-dvh w-full overflow-hidden">
+        <PrismBackground />
+        <div className="relative z-10 h-full">{children}</div>
+      </div>
+    </AuthProvider>
+  );
 }
