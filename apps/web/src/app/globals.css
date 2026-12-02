@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* The app themes with a class on <html>, not the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --color-canvas: var(--c-canvas);
   --color-panel: var(--c-panel);
@@ -22,7 +25,9 @@
 }
 
 @theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-roboto), var(--font-inter), ui-sans-serif,
+    system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
 
   --radius-xs: 4px;
@@ -121,6 +126,13 @@ body {
   outline: 2px solid var(--c-forge);
   outline-offset: 2px;
   border-radius: var(--radius-xs);
+}
+
+/* Composer and auth fields draw their own focus treatment; the bare inputs
+   shouldn't add the global orange ring on top. */
+.hero-prompt-input:focus-visible,
+.auth-field:focus-visible {
+  outline: none;
 }
 
 @supports (scrollbar-width: thin) {
